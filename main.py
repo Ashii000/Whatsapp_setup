@@ -28,7 +28,7 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-VERIFY_TOKEN = os.getenv("META_VERIFY_TOKEN", "jamal_secure_webhook_token_9988")
+VERIFY_TOKEN = os.getenv("META_VERIFY_TOKEN", "default_secure_token_123")
 
 @app.get("/webhook")
 async def verify_webhook(request: Request):
@@ -112,7 +112,7 @@ async def receive_whatsapp_message(request: Request):
         print(f"❌ Error in webhook POST: {e}")
         import traceback
         traceback.print_exc()
-        # Still return 200 - Meta doesn't care about our errors
+        # Still return 200 - 
         return {"status": "success", "error": str(e)}
 
 @app.get("/healthz")
